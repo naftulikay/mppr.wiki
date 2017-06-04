@@ -1,6 +1,4 @@
-# `mppr`
-
-Pronounced "mipper," it stands for:
+Pronounced "_mipper_," it stands for:
 
 > multiple projects per repository
 
