@@ -25,13 +25,13 @@ Since YAML and INI files are generally more easier for humans to work with (and 
 
 ## Files and Configuration
 
-### `/.mppr.{yml,ini,json}`
+### `/.mppr.$EXT
 
-The root `mppr` configuration file.
+The root `mppr` configuration file. `$EXT` can be any of the supported formats linked above.
 
-### `/subpath/.mpprproject.{yml,ini,json}`
+### `/subpath/.mpprproject.$EXT`
 
-The "project" `mppr` description of tasks to prepare, build, test, and deploy a project.
+The per-project `mppr` description of tasks to prepare, build, test, and deploy a project, along with project metadata.
 
 ## Invocation
 
