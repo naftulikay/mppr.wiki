@@ -4,7 +4,7 @@ Pronounced "_mipper_," it stands for:
 
 and serves as a build tool for managing a multiple project per repository setup.
 
-Internally, it builds a dependency graph of projects by traversing the repository tree and assembling an acyclic graph of projects to build in order, building only what has changed by default.
+Internally, it builds a dependency graph of projects by traversing the repository tree and assembling an acyclic graph of projects to build in order, building only what has changed by default, allowing parallel builds if projects allow it.
 
 ## Files and Configuration
 
