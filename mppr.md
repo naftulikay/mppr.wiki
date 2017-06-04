@@ -15,3 +15,19 @@ The root `mppr` configuration file.
 ### `/subpath/.mpprproject.{yml,ini,json}`
 
 The "project" `mppr` description of tasks to prepare, build, test, and deploy a project.
+
+## Invocation
+
+There are a few `mppr` "stages" which are individual sets of commands that are invoked during a certain "stage" of building. Here are the stages that `mppr` recognizes, available as subcommands:
+
+ - `setup`: scripts for setting up the sub-project
+ - `build`: scripts for building the sub-project
+ - `test`: scripts for executing tests against the sub-project
+ - `deploy`: scripts for deploying a sub-project
+ - `new`: creates a new `mppr` subproject at a given path
+
+## Change Detection
+
+`mppr` should be able to determine what has changed since the last build using either environment variables as set in Travis CI, Circle CI, and Jenkins or through arbitrary arguments specifying the last commit and the current one.
+
+For VCS systems, only Git is targeted right now, though building in support for other VCS systems should be possible, provided that a list of files added/changed/removed can be acquired from the VCS system.
