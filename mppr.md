@@ -1,6 +1,6 @@
 Pronounced "_mipper_," it stands for:
 
-> multiple projects per repository
+> *m*ultiple *p*rojects *p*er *r*epository
 
 and serves as a build tool for managing a multiple project per repository setup.
 
