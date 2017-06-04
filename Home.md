@@ -12,6 +12,6 @@ and serves as a build tool for managing a multiple project per repository setup.
 
 The root `mppr` configuration file.
 
-### `.mpprproject.{yml,ini,json}`
+### `/subpath/.mpprproject.{yml,ini,json}`
 
 The "project" `mppr` description of tasks to prepare, build, test, and deploy a project.
