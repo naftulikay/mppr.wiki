@@ -16,12 +16,14 @@ Internally, `mppr` will use a simple object to represent every project in memory
 
 Program logic will try to load YAML files first, then INI files, then JSON files and they will be unioned together on load so if multiple files exist, they will be merged. In a nutshell, load order will occur like this:
 
- 1. `.mpprproject.yaml` (most verbose YAML)
- 2. `.mpprproject.yml`
- 3. `.mpprproject.ini`
- 4. `.mpprproject.json`
+ 1. `.filename.yaml` (most verbose YAML)
+ 2. `.filename.yml`
+ 3. `.filename.ini`
+ 4. `.filename.json`
 
 Since YAML and INI files are generally more easier for humans to work with (and machines!), they are preferred to JSON, which is more difficult for humans to work with.
+
+After all files have been loaded and merged, the resulting dictionary will be validated via JSONSchema, which will be published and freely available for offline linting and will perhaps be baked into the resultant binaries as well.
 
 ## Files and Configuration
 
@@ -41,7 +43,8 @@ There are a few `mppr` "stages" which are individual sets of commands that are i
  - `build`: scripts for building the sub-project
  - `test`: scripts for executing tests against the sub-project
  - `deploy`: scripts for deploying a sub-project
- - `new`: creates a new `mppr` subproject at a given path
+
+Most build pipelines will expect a `setup` stage to install packages or requisites (e.g. `bundle install`, etc.), a `build` stage where artifact(s) are built, a `test` stage where unit/benchmark/profiling/integration tests should run, and a `deploy` stage offering the ability to deploy the subproject.
 
 ## Change Detection
 
