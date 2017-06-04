@@ -39,7 +39,7 @@ The root `mppr` configuration file. `$EXT` can be any of the supported formats l
 
 The per-project `mppr` description of tasks to prepare, build, test, and deploy a project, along with project metadata.
 
-## Invocation
+## Project Build Stages
 
 There are a few `mppr` "stages" which are individual sets of commands that are invoked during a certain "stage" of building. Here are the stages that `mppr` recognizes, available as subcommands:
 
@@ -49,6 +49,30 @@ There are a few `mppr` "stages" which are individual sets of commands that are i
  - `deploy`: scripts for deploying a sub-project
 
 Most build pipelines will expect a `setup` stage to install packages or requisites (e.g. `bundle install`, etc.), a `build` stage where artifact(s) are built, a `test` stage where unit/benchmark/profiling/integration tests should run, and a `deploy` stage offering the ability to deploy the subproject.
+
+## Invocation
+
+Most commands should be provided following the subcommand guideline, leading to usage text like this:
+
+```
+usage: mppr [global_options] [action] [action_options]
+
+  Global Options:
+    -h|--help        Emit this usage information.
+    -v|--version     Emit the version and exit, no action required.
+    -V|--verbose     Execute in verbose mode, essentially enable debug logs.
+    -f|--force       Build all projects regardless of whether they've apparently
+                     changed or not
+
+  Actions:
+    setup    Run the setup stage for all detected (changed) projects in order.
+    build    Run the build stage for all detected (changed) projects in order.
+    test     Run the test stage for all detected (changed) projects in order.
+    deploy   Run the deploy stage for all detected (changed) projects in order.
+
+  To view help for subcommands, please run them with the -h|--help parameter e.g.
+    mppr setup -h
+```
 
 ## Change Detection
 
