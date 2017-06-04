@@ -27,11 +27,15 @@ After all files have been loaded and merged, the resulting dictionary will be va
 
 ## Files and Configuration
 
-### `/.mppr.$EXT
+### `/.mppr.$EXT`
+
+> **NOTE:** `mppr` as a file name pattern for the root project is up for debate and is thus subject to change.
 
 The root `mppr` configuration file. `$EXT` can be any of the supported formats linked above.
 
 ### `/subpath/.mpprproject.$EXT`
+
+> **NOTE**: `mpprproject` as a file name pattern for subprojects is up for debate and is thus subject to change.
 
 The per-project `mppr` description of tasks to prepare, build, test, and deploy a project, along with project metadata.
 
