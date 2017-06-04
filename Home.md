@@ -6,6 +6,8 @@ Pronounced "mipper," it stands for:
 
 and serves as a build tool for managing a multiple project per repository setup.
 
+Internally, it builds a dependency graph of projects by traversing the repository tree and assembling an acyclic graph of projects to build in order, building only what has changed by default.
+
 ## Files and Configuration
 
 ### `/.mppr.{yml,ini,json}`
