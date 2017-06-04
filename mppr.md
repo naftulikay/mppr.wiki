@@ -6,6 +6,16 @@ and serves as a build tool for managing a multiple project per repository setup.
 
 Internally, it builds a dependency graph of projects by traversing the repository tree and assembling an acyclic graph of projects to build in order, building only what has changed by default, allowing parallel builds if projects allow it.
 
+## Configuration Format Agnostic
+
+Internally, `mppr` will use a simple object to represent every project in memory. This object and its schema will be well-defined and validatable via JSONSchema, so regardless of whether the file is an INI, YAML, or JSON file, it will load all files matching the following regular expression:
+
+```
+/^\.mpprproject\.(?<filetype>ya?ml|ini|json)$/i
+```
+
+Program logic will try to load YAML files first, then INI files, then JSON files and they will be unioned together on load so if multiple files exist, they will be merged.
+
 ## Files and Configuration
 
 ### `/.mppr.{yml,ini,json}`
